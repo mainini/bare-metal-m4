@@ -21,9 +21,9 @@ const PIN_CNF_DIR_OUTPUT: u32 = 0x0000_0001;
 extern "C" {
     static mut _etext: u32;
     static mut _sbss: u32;
-    static mut _ebss: u32;
+    static _ebss: u32;
     static mut _sdata: u32;
-    static mut _edata: u32;
+    static _edata: u32;
 }
 
 // incomplete vector table for ARM Cortex M4
@@ -43,7 +43,7 @@ pub fn reset_handler() -> ! {
     unsafe {
         // initialize .bss with 0
         let mut bss_ptr: *mut u32 = &mut _sbss;
-        while bss_ptr < &mut _ebss as *mut u32 {
+        while bss_ptr < _ebss as *mut u32 {
             ptr::write_volatile(bss_ptr, mem::zeroed());
             bss_ptr = bss_ptr.offset(1);
         }
@@ -51,7 +51,7 @@ pub fn reset_handler() -> ! {
         // initialize .data (if any)
         let mut idata_ptr: *mut u32 = &mut _etext;
         let mut sdata_ptr: *mut u32 = &mut _sdata;
-        while sdata_ptr < &mut _edata as *mut u32 {
+        while sdata_ptr < _edata as *mut u32 {
             ptr::write_volatile(sdata_ptr, ptr::read(idata_ptr));
             sdata_ptr = sdata_ptr.offset(1);
             idata_ptr = idata_ptr.offset(1);
