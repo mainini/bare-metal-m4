@@ -2,15 +2,15 @@
 #include <stdint.h>
 
 // the pin to toggle
-#define PIN_NR (6)
-#define TICKS_ON (100000)
+#define PIN_NR (1)
+#define TICKS_ON (1000000)
 #define TICKS_OFF (5000000)
 
 // registers for pin configuration, setting and clearing output
 // see nRF52840 Product Specification, 6.9.2, GPIO Registers
-#define REG_PIN_CNF ((uint32_t *)0x50000700)
-#define REG_OUTSET ((uint32_t *)0x50000508)
-#define REG_OUTCLR ((uint32_t *)0x5000050C)
+#define REG_PIN_CNF ((uint32_t *)0x50000a00)
+#define REG_OUTSET ((uint32_t *)0x50000808)
+#define REG_OUTCLR ((uint32_t *)0x5000080C)
 
 // value to configure a pin as output pin
 #define PIN_CNF_DIR_OUTPUT (0x00000001)

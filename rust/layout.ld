@@ -1,7 +1,8 @@
+/* See https://learn.adafruit.com/introducing-the-adafruit-nrf52840-feather/hathach-memory-map */
 MEMORY
 {
-  flash (rx) : ORIGIN = 0x00010000, LENGTH = 512K
-  ram (rwx)  : ORIGIN = 0x20000000, LENGTH = 256K
+  flash (rx) : ORIGIN = 0x00026000, LENGTH = 796K
+  ram (rwx)  : ORIGIN = 0x20006000, LENGTH = 232K
 }
 
 SECTIONS

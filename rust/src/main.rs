@@ -4,15 +4,15 @@
 use core::{mem, panic::PanicInfo, ptr};
 
 // the pin to toggle
-const PIN_NR: isize = 6;
-const TICKS_ON: u32 = 100000;
+const PIN_NR: isize = 1;
+const TICKS_ON: u32 = 1000000;
 const TICKS_OFF: u32 = 5000000;
 
 // registers for pin configuration, setting and clearing output
 // see nRF52840 Product Specification, 6.9.2, GPIO Registers
-const REG_PIN_CNF: *mut u32 = 0x5000_0700 as *mut u32;
-const REG_OUTSET: *mut u32 = 0x5000_0508 as *mut u32;
-const REG_OUTCLR: *mut u32 = 0x5000_050C as *mut u32;
+const REG_PIN_CNF: *mut u32 = 0x5000_0A00 as *mut u32;
+const REG_OUTSET: *mut u32 = 0x5000_0808 as *mut u32;
+const REG_OUTCLR: *mut u32 = 0x5000_080C as *mut u32;
 
 // value to configure a pin as output pin
 const PIN_CNF_DIR_OUTPUT: u32 = 0x0000_0001;
