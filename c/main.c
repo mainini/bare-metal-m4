@@ -23,14 +23,14 @@ extern uint32_t _sdata;
 extern uint32_t _edata;
 
 // prototypes for functions below
-void reset_handler(void);
-void main(void);
+void reset_handler();
+void main();
 
 // incomplete vector table for ARM Cortex M4
 struct VectorTable {
-  void (*reset_handler)(void);
-  // void (*nmi_handler)(void);
-  // void (*hard_fault_handler)(void);
+  void (*reset_handler)();
+  // void (*nmi_handler)();
+  // void (*hard_fault_handler)();
   // ... more vectors ...
 };
 
@@ -38,7 +38,7 @@ __attribute__((section(".vectors"))) const struct VectorTable vectors = {
     .reset_handler = reset_handler,
 };
 
-void reset_handler(void) {
+void reset_handler() {
   // initialize .bss with 0
   uint32_t *bss_ptr = &_sbss;
   while (bss_ptr < &_ebss) {
@@ -67,19 +67,18 @@ void main() {
   // configure pin as output
   *reg_pin_cnf = PIN_CNF_DIR_OUTPUT;
 
-  static volatile uint32_t dummy = 0;
+  // prevent compiler from optimizing the loops away
+  static volatile uint32_t counter;
 
   while (true) {
     // toggle led ON
     *reg_outclr = 1 << PIN_NR;
-    for (uint32_t t = 0; t < TICKS_ON; t++) {
-      dummy = t;
-    }
+    for (counter = 0; counter < TICKS_ON; counter++)
+      ;
 
     // toggle led OFF
     *reg_outset = 1 << PIN_NR;
-    for (uint32_t t = 0; t < TICKS_OFF; t++) {
-      dummy = t;
-    }
+    for (counter = 0; counter < TICKS_OFF; counter++)
+      ;
   }
 }
