@@ -14,7 +14,7 @@ cd c
 make
 ```
 
-Flash `main.uf2` as usual.
+Then, flash `main.uf2` as usual.
 
 ## Rust Version
 
@@ -23,11 +23,7 @@ using rustup and cargo).
 
 ```
 cd rust
-cargo build --release
-cargo objcopy --release -- -O binary target/thumbv7em-none-eabihf/release/main.bin
-uf2conv.py -f 0xADA52840 --base 0x26000 \
-  --output target/thumbv7em-none-eabihf/release/main.uf2 \
-  target/thumbv7em-none-eabihf/release/main.bin
+make
 ```
 
-Flash `target/thumbv7em-none-eabihf/release/main.uf2` as usual.
+Then, flash `target/thumbv7em-none-eabihf/release/main.uf2` as usual.
