@@ -1,4 +1,4 @@
-EXEC    = target/thumbv7em-none-eabihf/release/main
+EXEC    = target/thumbv7em-none-eabihf/release/bare-metal-m4
 
 OBJCOPY = cargo-objcopy
 OBJDUMP = cargo-objdump
