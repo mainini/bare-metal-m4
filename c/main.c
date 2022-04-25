@@ -13,7 +13,7 @@
 #define REG_OUTCLR ((uint32_t *)0x5000080C)
 
 // value to configure a pin as output pin
-#define PIN_CNF_DIR_OUTPUT (0x00000001)
+#define PIN_CNF_DIR_OUTPUT 1
 
 // symbols exported by the linker
 extern uint32_t _etext;

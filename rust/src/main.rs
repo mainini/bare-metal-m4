@@ -15,7 +15,7 @@ const REG_OUTSET: *mut u32 = 0x5000_0808 as *mut u32;
 const REG_OUTCLR: *mut u32 = 0x5000_080C as *mut u32;
 
 // value to configure a pin as output pin
-const PIN_CNF_DIR_OUTPUT: u32 = 0x0000_0001;
+const PIN_CNF_DIR_OUTPUT: u32 = 1;
 
 // symbols exported by the linker
 extern "C" {
