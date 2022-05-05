@@ -72,12 +72,12 @@ void main() {
 
   while (true) {
     // toggle led ON
-    *reg_outclr = 1 << PIN_NR;
+    *reg_outset = 1 << PIN_NR;
     for (counter = 0; counter < TICKS_ON; counter++)
       ;
 
     // toggle led OFF
-    *reg_outset = 1 << PIN_NR;
+    *reg_outclr = 1 << PIN_NR;
     for (counter = 0; counter < TICKS_OFF; counter++)
       ;
   }

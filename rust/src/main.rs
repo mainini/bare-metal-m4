@@ -73,7 +73,7 @@ fn main() -> ! {
 
     loop {
         // toggle led ON
-        unsafe { ptr::write_volatile(REG_OUTCLR, 1 << PIN_NR) }
+        unsafe { ptr::write_volatile(REG_OUTSET, 1 << PIN_NR) }
         for t in 0..TICKS_ON {
             unsafe {
                 ptr::write_volatile(&mut DUMMY, t);
@@ -81,7 +81,7 @@ fn main() -> ! {
         }
 
         // toggle led OFF
-        unsafe { ptr::write_volatile(REG_OUTSET, 1 << PIN_NR) }
+        unsafe { ptr::write_volatile(REG_OUTCLR, 1 << PIN_NR) }
         for t in 0..TICKS_OFF {
             unsafe {
                 ptr::write_volatile(&mut DUMMY, t);
