@@ -11,7 +11,7 @@ UF2CONV = uf2conv.py
 #       --gc-sections and may lead to further link time optimization / smaller
 #       binaries
 # For Cortex-specific flags, see /usr/share/doc/gcc-arm-none-eabi/readme.txt.gz
-CFLAGS=-std=c11 -Wall -Wextra -Wpedantic -O3 \
+CFLAGS=-std=c17 -Wall -Wextra -Wpedantic -O3 \
        -nostdlib -ffreestanding -ffunction-sections -fdata-sections \
        -mthumb -mcpu=cortex-m4 -mfloat-abi=hard -mfpu=fpv4-sp-d16
 LDFLAGS += -Wl,--gc-sections -Wl,--print-memory-usage -T layout.ld
