@@ -1,12 +1,19 @@
 [package]
 name = "bare-metal-m4"
 version = "0.1.0"
-authors = ["Pascal Mainini <pascal@mainini.ch>"]
+authors = ["Pascal Mainini <pascal.mainini@bfh.ch>"]
 edition = "2021"
 
 [dependencies]
 
+[lints.clippy]
+enum_glob_use = "warn"
+unwrap_used = "warn"
+pedantic = "warn"
+nursery = "warn"
+
+# Cf. https://docs.rust-embedded.org/book/unsorted/speed-vs-size.html
 [profile.release]
-lto = true # optimize more
-codegen-units = 1 # optimize more
-debug = true # symbols do not require space in flash
+lto = true        # Enable Link Time Optimisation
+codegen-units = 1 # Reduced to increase optimisations.
+debug = true      # Symbols do not require space in flash
