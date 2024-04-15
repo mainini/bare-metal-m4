@@ -1,12 +1,19 @@
 #![no_std]
 #![no_main]
+#![allow(clippy::missing_const_for_fn)]
+#![allow(clippy::items_after_statements)]
+#![allow(clippy::similar_names)]
 
-use core::{mem, panic::PanicInfo, ptr};
+use core::{
+    mem,
+    panic::PanicInfo,
+    ptr::{self, addr_of_mut},
+};
 
 // the pin to toggle
 const PIN_NR: isize = 1;
-const TICKS_ON: u32 = 1000000;
-const TICKS_OFF: u32 = 5000000;
+const TICKS_ON: u32 = 1_000_000;
+const TICKS_OFF: u32 = 5_000_000;
 
 // registers for pin configuration, setting and clearing output
 // see nRF52840 Product Specification, 6.9.2, GPIO Registers
@@ -42,15 +49,15 @@ pub static VECTORS: VectorTable = VectorTable { reset_handler };
 pub fn reset_handler() -> ! {
     unsafe {
         // initialize .bss with 0
-        let mut bss_ptr: *mut u32 = &mut _sbss;
+        let mut bss_ptr = addr_of_mut!(_sbss);
         while bss_ptr < _ebss as *mut u32 {
             ptr::write_volatile(bss_ptr, mem::zeroed());
             bss_ptr = bss_ptr.offset(1);
         }
 
         // initialize .data (if any)
-        let mut idata_ptr: *mut u32 = &mut _etext;
-        let mut sdata_ptr: *mut u32 = &mut _sdata;
+        let mut idata_ptr = addr_of_mut!(_etext);
+        let mut sdata_ptr = addr_of_mut!(_sdata);
         while sdata_ptr < _edata as *mut u32 {
             ptr::write_volatile(sdata_ptr, ptr::read(idata_ptr));
             sdata_ptr = sdata_ptr.offset(1);
@@ -76,7 +83,7 @@ fn main() -> ! {
         unsafe { ptr::write_volatile(REG_OUTSET, 1 << PIN_NR) }
         for t in 0..TICKS_ON {
             unsafe {
-                ptr::write_volatile(&mut DUMMY, t);
+                ptr::write_volatile(addr_of_mut!(DUMMY), t);
             }
         }
 
@@ -84,7 +91,7 @@ fn main() -> ! {
         unsafe { ptr::write_volatile(REG_OUTCLR, 1 << PIN_NR) }
         for t in 0..TICKS_OFF {
             unsafe {
-                ptr::write_volatile(&mut DUMMY, t);
+                ptr::write_volatile(addr_of_mut!(DUMMY), t);
             }
         }
     }
