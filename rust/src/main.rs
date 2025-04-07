@@ -31,7 +31,7 @@ unsafe extern "C" {
 
 // incomplete vector table for ARM Cortex M4
 #[repr(C)]
-pub struct VectorTable {
+struct VectorTable {
     reset_handler: fn() -> !,
     // nmi_handler: fn() -> !,
     // hard_fault_handler: fn() -> !,
@@ -40,9 +40,9 @@ pub struct VectorTable {
 
 #[unsafe(link_section = ".vectors")]
 #[unsafe(no_mangle)]
-pub static VECTORS: VectorTable = VectorTable { reset_handler };
+static VECTORS: VectorTable = VectorTable { reset_handler };
 
-pub fn reset_handler() -> ! {
+fn reset_handler() -> ! {
     unsafe {
         // initialize .bss with 0
         let mut bss_ptr = &raw mut _sbss;
