@@ -25,7 +25,7 @@ const REG_OUTCLR: *mut u32 = 0x5000_080C as *mut u32;
 const PIN_CNF_DIR_OUTPUT: u32 = 1;
 
 // symbols exported by the linker
-extern "C" {
+unsafe extern "C" {
     static mut _etext: u32;
     static mut _sbss: u32;
     static _ebss: u32;
@@ -42,8 +42,8 @@ pub struct VectorTable {
     // ... more vectors ...
 }
 
-#[link_section = ".vectors"]
-#[no_mangle]
+#[unsafe(link_section = ".vectors")]
+#[unsafe(no_mangle)]
 pub static VECTORS: VectorTable = VectorTable { reset_handler };
 
 pub fn reset_handler() -> ! {

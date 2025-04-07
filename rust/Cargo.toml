@@ -2,7 +2,7 @@
 name = "bare-metal-m4"
 version = "0.1.0"
 authors = ["Pascal Mainini <pascal.mainini@bfh.ch>"]
-edition = "2021"
+edition = "2024"
 
 [dependencies]
 
