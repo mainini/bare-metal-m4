@@ -4,11 +4,7 @@
 #![allow(clippy::items_after_statements)]
 #![allow(clippy::similar_names)]
 
-use core::{
-    mem,
-    panic::PanicInfo,
-    ptr::{self, addr_of_mut},
-};
+use core::{mem, panic::PanicInfo, ptr};
 
 // the pin to toggle
 const PIN_NR: isize = 1;
@@ -49,15 +45,15 @@ pub static VECTORS: VectorTable = VectorTable { reset_handler };
 pub fn reset_handler() -> ! {
     unsafe {
         // initialize .bss with 0
-        let mut bss_ptr = addr_of_mut!(_sbss);
+        let mut bss_ptr = &raw mut _sbss;
         while bss_ptr < _ebss as *mut u32 {
             ptr::write_volatile(bss_ptr, mem::zeroed());
             bss_ptr = bss_ptr.offset(1);
         }
 
         // initialize .data (if any)
-        let mut idata_ptr = addr_of_mut!(_etext);
-        let mut sdata_ptr = addr_of_mut!(_sdata);
+        let mut idata_ptr = &raw mut _etext;
+        let mut sdata_ptr = &raw mut _sdata;
         while sdata_ptr < _edata as *mut u32 {
             ptr::write_volatile(sdata_ptr, ptr::read(idata_ptr));
             sdata_ptr = sdata_ptr.offset(1);
@@ -83,7 +79,7 @@ fn main() -> ! {
         unsafe { ptr::write_volatile(REG_OUTSET, 1 << PIN_NR) }
         for t in 0..TICKS_ON {
             unsafe {
-                ptr::write_volatile(addr_of_mut!(DUMMY), t);
+                ptr::write_volatile(&raw mut DUMMY, t);
             }
         }
 
@@ -91,7 +87,7 @@ fn main() -> ! {
         unsafe { ptr::write_volatile(REG_OUTCLR, 1 << PIN_NR) }
         for t in 0..TICKS_OFF {
             unsafe {
-                ptr::write_volatile(addr_of_mut!(DUMMY), t);
+                ptr::write_volatile(&raw mut DUMMY, t);
             }
         }
     }
