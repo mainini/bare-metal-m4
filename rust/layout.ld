@@ -6,7 +6,7 @@
   40 KiB of flash storage and no RAM when the application is running.
 
   For details, refer to:
-  https://infocenter.nordicsemi.com/topic/sds_s140/SDS/s1xx/mem_usage/mem_resource_map_usage.html
+  https://docs.nordicsemi.com/bundle/sds_s140/page/SDS/s1xx/mem_usage/mem_resource_map_usage.html
   https://github.com/adafruit/Adafruit_nRF52_Bootloader/blob/0.3.0/src/linker/nrf52840_s140_v6.ld
 */
 MEMORY

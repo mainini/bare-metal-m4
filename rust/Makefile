@@ -7,7 +7,7 @@ UF2CONV = uf2conv.py
 
 # Application address, depends on Nordic SoftDevice installed with the boot-
 # loader. Adafruit nRF52 Bootloader currently ships with S140 v6.1.1. See also:
-# https://infocenter.nordicsemi.com/topic/sds_s140/SDS/s1xx/mem_usage/mem_resource_reqs.html
+# https://docs.nordicsemi.com/bundle/sds_s140/page/SDS/s1xx/mem_usage/mem_resource_reqs.html
 UF2BASE = 0x26000
 
 .PHONY: all
