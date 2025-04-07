@@ -23,14 +23,14 @@ extern uint32_t _sdata;
 extern uint32_t _edata;
 
 // prototypes for functions below
-void reset_handler();
-void main();
+void reset_handler(void);
+void main(void);
 
 // incomplete vector table for ARM Cortex M4
 struct VectorTable {
-  void (*reset_handler)();
-  // void (*nmi_handler)();
-  // void (*hard_fault_handler)();
+  void (*reset_handler)(void);
+  // void (*nmi_handler)(void);
+  // void (*hard_fault_handler)(void);
   // ... more vectors ...
 };
 
@@ -38,7 +38,7 @@ __attribute__((section(".vectors"))) const struct VectorTable vectors = {
     .reset_handler = reset_handler,
 };
 
-void reset_handler() {
+void reset_handler(void) {
   // initialize .bss with 0
   uint32_t *bss_ptr = &_sbss;
   while (bss_ptr < &_ebss) {
@@ -59,7 +59,7 @@ void reset_handler() {
   main();
 }
 
-void main() {
+void main(void) {
   uint32_t *reg_pin_cnf = REG_PIN_CNF + PIN_NR;
   uint32_t *reg_outset = REG_OUTSET;
   uint32_t *reg_outclr = REG_OUTCLR;
