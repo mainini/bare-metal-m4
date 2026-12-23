@@ -1,5 +1,8 @@
 # Bare Metal Application for nRF52840 (Cortex-M4)
 
+Bare metal examples in C and Rust for the [Adafruit CLUE](https://www.adafruit.com/clue) board.
+Used for teaching in the *BTI2013 Embedded Systems with Rust* course at [BFH](https://www.bfh.ch/).
+
 Inspired by:
 * https://interrupt.memfault.com/blog/zero-to-main-1
 * https://interrupt.memfault.com/blog/how-to-write-linker-scripts-for-firmware
